@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20,000 Leagues: The Adventure Continues (Demo)</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- TITLE -->
+  <section id="screen-title" class="screen">
+    <div class="title-block">
+      <div class="title-kicker">SOUTHPEAK TRIBUTE · FAN REMAKE</div>
+      <h1>20,000 LEAGUES</h1>
+      <div class="title-sub">The Adventure Continues — Demo</div>
+      <p class="title-tag">Restore the Nautilus. Escape Dakkar. Don't let the sweep find you.</p>
+      <div class="title-buttons">
+        <button id="btnNew" class="btn primary">NEW GAME</button>
+        <button id="btnContinue" class="btn">CONTINUE</button>
+      </div>
+      <div class="title-foot">A point-and-click submarine escape adventure · original fan game · no assets from the original release</div>
+    </div>
+  </section>
+
+  <!-- BRIEFING -->
+  <section id="screen-briefing" class="screen">
+    <div class="panel narrow">
+      <h2>BRIEFING</h2>
+      <p>You are a castaway crewman aboard the <b>Nautilus</b>. Captain Dakkar has sealed the ship and runs it on emergency power. Somewhere below, the sea presses in at two thousand meters.</p>
+      <p>Restore the vessel's systems, reach the <b>escape trunk</b>, and override the release — before Dakkar's security sweep completes its rotation.</p>
+      <ul class="brief-list">
+        <li>Click hotspots to examine them.</li>
+        <li>Select an inventory item, then click where to use it.</li>
+        <li>The sonar console reveals the sweep pattern — once you have power.</li>
+        <li>Wrong moves raise the <b class="alarm-text">ALARM</b>. Let it max out, or run out the sweep timer, and you're caught.</li>
+      </ul>
+      <button id="btnBegin" class="btn primary">BEGIN</button>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="screen-play" class="screen">
+    <header id="hud">
+      <div class="hud-left"><span id="roomName">Airlock</span></div>
+      <div class="hud-bars">
+        <div class="bar-wrap"><span class="bar-label" id="sweepText">SWEEP</span><div class="bar"><div id="sweepBar" class="bar-fill sweep"></div></div></div>
+        <div class="bar-wrap"><span class="bar-label" id="alarmText">ALARM</span><div class="bar"><div id="alarmBar" class="bar-fill alarm"></div></div></div>
+      </div>
+      <div class="hud-right">
+        <button id="muteBtn" class="btn small">SOUND</button>
+        <button id="btnPause" class="btn small">PAUSE</button>
+      </div>
+    </header>
+    <div id="stage">
+      <div id="scene"></div>
+      <aside id="side">
+        <div id="message" class="message"></div>
+        <div id="inventory" class="inventory"></div>
+        <div id="log" class="log"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- PAUSE -->
+  <section id="screen-pause" class="screen">
+    <div class="panel narrow">
+      <h2>PAUSED</h2>
+      <p>The Nautilus waits.</p>
+      <div class="title-buttons">
+        <button id="btnResume" class="btn primary">RESUME</button>
+        <button id="btnSaveQuit" class="btn">SAVE &amp; QUIT</button>
+        <button id="btnTitle" class="btn">TITLE</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENDING -->
+  <section id="screen-end" class="screen">
+    <div class="panel narrow">
+      <h2 id="endTitle">ESCAPED</h2>
+      <p id="endText"></p>
+      <p id="endStats" class="dim"></p>
+      <div class="title-buttons">
+        <button id="btnAgain" class="btn primary">PLAY AGAIN</button>
+        <button id="btnTitle2" class="btn" onclick="GF.toTitle()">TITLE</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEYPAD MODAL -->
+  <div id="keypad" class="modal">
+    <div class="panel keypad-panel">
+      <h3>TRUNK RELEASE KEYPAD</h3>
+      <p class="dim">Enter the three-digit override sequence.</p>
+      <div id="keypadDigits" class="kp-digits"></div>
+      <p class="dim small">Click a digit to cycle it. The note in the supply cabinet might help.</p>
+      <div class="title-buttons">
+        <button id="kpEngage" class="btn primary">ENGAGE</button>
+        <button id="kpClear" class="btn">CLEAR</button>
+        <button id="kpClose" class="btn">CLOSE</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="js/data.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

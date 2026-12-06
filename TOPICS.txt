@@ -1,0 +1,10 @@
+point-and-click
+adventure
+escape-room
+submarine
+nautilus
+fan-game
+browser-game
+vanilla-js
+puzzle
+retro

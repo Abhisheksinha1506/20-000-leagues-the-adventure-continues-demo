@@ -1,0 +1,4 @@
+# Real build/test commands for this game (static site, no build step).
+# Commands run with work/<slug>/ as cwd; the game lives in game/.
+lint: cd game && node --check js/data.js && node --check js/scenes.js && node --check js/game.js && node --check tests/smoke.js
+smoke: cd game && node tests/smoke.js
