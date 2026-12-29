@@ -11,6 +11,9 @@ built on the documented concept of the demo — the source archive contains
 only documentation and engine configuration, so every room, item, puzzle
 and character is an original design.
 
+
+![20-000-leagues-the-adventure-continues-demo Architecture](docs/architecture.svg)
+
 ## Overview
 
 The original demo's only surviving gameplay statement is its objective:
