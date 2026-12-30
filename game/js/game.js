@@ -284,6 +284,7 @@
   function endGame(which) {
     S.ending = which;
     S.screen = "end";
+    keypadOpen = false;
     store.del(SAVE_KEY);
     if (which === "win") sfx.win(); else sfx.lose();
     if (hasDOM()) render();
@@ -347,8 +348,9 @@
         bindScene();
       }
       renderHUD(); renderInv(); renderLog();
-      const kp = el("keypad"); if (kp) kp.style.display = keypadOpen ? "flex" : "none";
     }
+    const kp = el("keypad"); if (kp) kp.style.display = keypadOpen ? "flex" : "none";
+    const cont = el("btnContinue"); if (cont) cont.style.display = hasSave() ? "" : "none";
     if (S.screen === "end") {
       const e = D.ENDINGS[S.ending || "lose"];
       el("endTitle").textContent = e.title;
@@ -363,11 +365,10 @@
     const r = el("roomName"); if (r) r.textContent = room().name;
     const sw = el("sweepBar"); if (sw) sw.style.width = (100 * S.sweepLeft / D.SWEEP_SECONDS) + "%";
     const swt = el("sweepText"); if (swt) swt.textContent = "SWEEP " + Math.ceil(S.sweepLeft) + "s";
-    const ab = el("alarmBar"); if (ab) { ab.style.width = S.alarm + "%"; ab.className = "bar alarm" + (S.alarm > 60 ? " hot" : ""); }
+    const ab = el("alarmBar"); if (ab) { ab.style.width = S.alarm + "%"; ab.className = "bar-fill alarm" + (S.alarm > 60 ? " hot" : ""); }
     const at = el("alarmText"); if (at) at.textContent = "ALARM " + Math.ceil(S.alarm) + "%";
     const msgEl = el("message");
     if (msgEl) { msgEl.textContent = S.message; msgEl.className = "message" + (lastClass ? " " + lastClass : ""); }
-    const cont = el("btnContinue"); if (cont) cont.style.display = hasSave() ? "" : "none";
   }
 
   function renderInv() {
@@ -414,7 +415,7 @@
   function bindScene() {
     const sc = el("scene"); if (!sc) return;
     sc.querySelectorAll("[data-hid]").forEach(n => {
-      n.addEventListener("click", () => clickHotspot(n.getAttribute("data-hid")));
+      n.addEventListener("click", () => { clickHotspot(n.getAttribute("data-hid")); render(); });
     });
   }
 
@@ -427,7 +428,6 @@
     el("btnBegin").onclick = beginPlay;
     el("btnPause").onclick = pauseGame;
     el("btnResume").onclick = resumeGame;
-    el("btnQuitTitle").onclick = toTitle;
     el("btnSaveQuit").onclick = () => { save(); toTitle(); };
     el("btnAgain").onclick = () => { store.del(SAVE_KEY); toTitle(); };
     el("kpClose").onclick = closeKeypad;

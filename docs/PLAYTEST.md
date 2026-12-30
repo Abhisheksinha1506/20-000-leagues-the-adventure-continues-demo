@@ -16,7 +16,8 @@ Gate verdict: **PASS**.
 
 Automated coverage: `node tests/smoke.js` exercises boot, scene rendering,
 the full win path, both lose paths (alarm, sweep timeout), wrong-item
-alarm, and save/load — headless, no browser needed.
+alarm, save/load, and page wiring against a stub DOM — headless, no
+browser needed.
 
 ## Manual checklist (browser)
 

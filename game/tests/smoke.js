@@ -35,6 +35,17 @@ for (const rid of Object.keys(D.ROOMS)) {
   check(svg.indexOf("data-hid") > -1, `scene '${rid}' renders hotspots`);
 }
 
+section("page wiring");
+{
+  // A missing element makes init() throw before the first render (black screen).
+  const fs = require("fs"), path = require("path");
+  const read = (f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
+  const ids = new Set([...read("index.html").matchAll(/id="([^"]+)"/g)].map(m => m[1]));
+  const wired = [...read("js/game.js").matchAll(/\bel\("([^"]+)"\)\.on/g)].map(m => m[1]);
+  check(wired.length > 0, "init wires buttons");
+  for (const id of wired) check(ids.has(id), `index.html has #${id}`);
+}
+
 section("new game -> briefing -> play");
 GF.newGame();
 check(GF.S.screen === "briefing", "new game shows briefing");
@@ -108,6 +119,45 @@ GF.clickHotspot("medkit"); // take medkit
 use("medkit", "intercom"); // wrong combo
 check(GF.S.alarm > 0, "wrong item use raises alarm");
 check(GF.S.screen === "play", "still playing after wrong use");
+
+section("page rendering (stub DOM)");
+{
+  // Just enough DOM to run init() and click hotspots the way a browser does.
+  const ids = {};
+  const node = () => ({
+    style: {}, dataset: {}, className: "", textContent: "", innerHTML: "", children: [],
+    appendChild(c) { this.children.push(c); },
+    querySelectorAll() {
+      this.spots = [...this.innerHTML.matchAll(/data-hid="([^"]+)"/g)].map(m => ({
+        getAttribute: () => m[1],
+        addEventListener(type, fn) { this[type] = fn; }
+      }));
+      return this.spots;
+    }
+  });
+  global.document = {
+    getElementById: (id) => ids[id] || (ids[id] = node()),
+    createElement: node,
+    addEventListener() {}
+  };
+  const tap = (hid) => ids.scene.spots.find(n => n.getAttribute() === hid).click();
+  const items = () => ids.inventory.children.slice(-Object.keys(GF.S.inv).length).map(n => n.dataset.item);
+
+  GF.newGame(); GF.toTitle(); GF.init();
+  check(ids["screen-title"].style.display === "block", "init shows the title screen");
+  check(ids.btnContinue.style.display === "none", "CONTINUE hidden without a save");
+  ids.btnNew.onclick(); ids.btnBegin.onclick();
+  tap("desk");
+  check(items().includes("lockpick"), "taken item appears in the inventory");
+  tap("door_quarters");
+  check(ids.scene.dataset.room === "quarters", "travel redraws the scene");
+  check(ids.alarmBar.className.split(" ").includes("bar-fill"), "alarm bar keeps its fill style");
+  GF.openKeypad();
+  [...D.TRUNK_CODE].forEach((d, i) => GF.keypadSet(i, Number(d)));
+  ids.kpEngage.onclick();
+  check(ids["screen-end"].style.display === "block", "correct code shows the ending");
+  check(ids.keypad.style.display === "none", "ending is not covered by the keypad");
+}
 
 console.log(failures === 0 ? "\nSMOKE PASS" : `\nSMOKE FAIL (${failures})`);
 process.exit(failures === 0 ? 0 : 1);
